@@ -55,14 +55,14 @@
           doCheck = false;
         };
 
-        modelindex = python.pkgs.buildPythonPackage {
-          pname = "modelindex";
+        model-index = python.pkgs.buildPythonPackage {
+          pname = "model-index";
           version = "0.1.11";
 
           src = pkgs.fetchFromGitHub {
-            owner = "lunaticabs";
+            owner = "paperswithcode";
             repo = "model-index";
-            rev = "e1a1e1fc5a61384f401fc39ce0684320fdc6d39f";
+            rev = "09c7865ab2cbe00827d3af879a2faf7d286cb1b7";
             hash = "sha256-8WQwgnZcdfbCQm9CjRUKpRfX2Otd9PYMWrDsmArxS4s=";
           };
 
@@ -70,6 +70,12 @@
           build-system = with python.pkgs; [
             setuptools
           ];
+
+          postPatch = ''
+            # 将 modelindex 替换为 model-index，以匹配我们提供的包名
+            sed -i 's/model-index/modelindex/g' setup.py
+          '';
+
           propagatedBuildInputs = with python.pkgs; [
             pyyaml
             ordered-set
@@ -133,10 +139,15 @@
           pyproject = true;
           build-system = with python.pkgs; [ setuptools ];
 
+          # postPatch = ''
+          #   # 将 modelindex 替换为 model-index，以匹配我们提供的包名
+          #   sed -i 's/modelindex/model-index/g' requirements/runtime.txt
+          # '';
+
           propagatedBuildInputs = with python.pkgs; [
             einops
             mat4py
-            modelindex
+            model-index
             mmcv-full # 使用上面我们自己定义的 mmcv-full
             mmengine
             numpy
