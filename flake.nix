@@ -55,15 +55,14 @@
           doCheck = false;
         };
 
-        model-index = python.pkgs.buildPythonPackage {
+        model-index = python.pkgs.buildPythonPackage rec {
           pname = "model-index";
           version = "0.1.11";
 
-          src = pkgs.fetchFromGitHub {
-            owner = "paperswithcode";
-            repo = "model-index";
-            rev = "09c7865ab2cbe00827d3af879a2faf7d286cb1b7";
-            hash = "sha256-8WQwgnZcdfbCQm9CjRUKpRfX2Otd9PYMWrDsmArxS4s=";
+          src = pkgs.fetchPypi {
+            inherit pname version;
+            # rev = "09c7865ab2cbe00827d3af879a2faf7d286cb1b7";
+            hash = "sha256-L5hwIA87AIE4gbB7kNLGcpFmNTTkORXHX+R2tpd78q0=";
           };
 
           pyproject = true;
@@ -73,7 +72,10 @@
 
           postPatch = ''
             # 将 modelindex 替换为 model-index，以匹配我们提供的包名
-            sed -i 's/model-index/modelindex/g' setup.py
+            echo 'pyyaml
+            markdown
+            ordered-set
+            click' > requirements.txt
           '';
 
           propagatedBuildInputs = with python.pkgs; [
@@ -139,10 +141,10 @@
           pyproject = true;
           build-system = with python.pkgs; [ setuptools ];
 
-          # postPatch = ''
-          #   # 将 modelindex 替换为 model-index，以匹配我们提供的包名
-          #   sed -i 's/modelindex/model-index/g' requirements/runtime.txt
-          # '';
+          postPatch = ''
+            # 将 modelindex 替换为 model-index，以匹配我们提供的包名
+            sed -i 's/modelindex/model-index/g' requirements/runtime.txt
+          '';
 
           propagatedBuildInputs = with python.pkgs; [
             einops
