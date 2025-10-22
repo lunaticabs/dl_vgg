@@ -84,7 +84,7 @@
             markdown
             click
           ];
-          # 不再需要 postPatch 了！
+
           doCheck = false;
         };
 
@@ -142,7 +142,6 @@
           build-system = with python.pkgs; [ setuptools ];
 
           postPatch = ''
-            # 将 modelindex 替换为 model-index，以匹配我们提供的包名
             sed -i 's/modelindex/model-index/g' requirements/runtime.txt
           '';
 
@@ -150,7 +149,7 @@
             einops
             mat4py
             model-index
-            mmcv-full # 使用上面我们自己定义的 mmcv-full
+            mmcv-full
             mmengine
             numpy
             rich
@@ -166,6 +165,7 @@
 
       in
       {
+        packages.mmpretrain = mmpretrain;
         # --- 定义 flake 提供的开发环境 ---
 
         devShells.default = pkgs.mkShell {
